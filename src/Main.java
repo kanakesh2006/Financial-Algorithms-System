@@ -1,25 +1,19 @@
-// Linear Search
-public static int linearSearch(String[] arr, String key) {
-    for (int i = 0; i < arr.length; i++) {
-        if (arr[i].equals(key)) return i;
+// Floor
+public static int floor(int[] arr, int target) {
+    int res = -1;
+    for (int num : arr) {
+        if (num <= target) res = num;
     }
-    return -1;
+    return res;
 }
 
-// Binary Search
-public static int binarySearch(String[] arr, String key) {
-    Arrays.sort(arr);
-    int l = 0, r = arr.length - 1;
-
-    while (l <= r) {
-        int mid = (l + r) / 2;
-        int cmp = arr[mid].compareTo(key);
-
-        if (cmp == 0) return mid;
-        else if (cmp < 0) l = mid + 1;
-        else r = mid - 1;
+// Ceiling
+public static int ceiling(int[] arr, int target) {
+    int res = Integer.MAX_VALUE;
+    for (int num : arr) {
+        if (num >= target && num < res) res = num;
     }
-    return -1;
+    return res;
 }
 
 void main() {
