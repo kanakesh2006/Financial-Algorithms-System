@@ -1,50 +1,41 @@
-import java.util.*;
+static class Client {
+    String name;
+    int risk;
+    int balance;
 
-class Transaction {
-    String id;
-    double fee;
-    String timestamp;
-
-    Transaction(String id, double fee, String timestamp) {
-        this.id = id;
-        this.fee = fee;
-        this.timestamp = timestamp;
-    }
-
-    public String toString() {
-        return id + ":" + fee + "@" + timestamp;
+    Client(String name, int risk, int balance) {
+        this.name = name;
+        this.risk = risk;
+        this.balance = balance;
     }
 }
 
-public class Main {
-
-    // Bubble Sort (fee)
-    public static void bubbleSort(List<Transaction> list) {
-        int n = list.size();
-        for (int i = 0; i < n - 1; i++) {
-            for (int j = 0; j < n - i - 1; j++) {
-                if (list.get(j).fee > list.get(j + 1).fee) {
-                    Collections.swap(list, j, j + 1);
-                }
+// Bubble Sort
+public static void sortRiskAsc(Client[] arr) {
+    for (int i = 0; i < arr.length - 1; i++) {
+        for (int j = 0; j < arr.length - i - 1; j++) {
+            if (arr[j].risk > arr[j + 1].risk) {
+                Client temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
             }
         }
     }
+}
 
-    // Insertion Sort (fee + timestamp)
-    public static void insertionSort(List<Transaction> list) {
-        for (int i = 1; i < list.size(); i++) {
-            Transaction key = list.get(i);
-            int j = i - 1;
+// Insertion Sort DESC
+public static void sortRiskDesc(Client[] arr) {
+    for (int i = 1; i < arr.length; i++) {
+        Client key = arr[i];
+        int j = i - 1;
 
-            while (j >= 0 &&
-                    (list.get(j).fee > key.fee ||
-                            (list.get(j).fee == key.fee &&
-                                    list.get(j).timestamp.compareTo(key.timestamp) > 0))) {
-
-                list.set(j + 1, list.get(j));
-                j--;
-            }
-            list.set(j + 1, key);
+        while (j >= 0 && arr[j].risk < key.risk) {
+            arr[j + 1] = arr[j];
+            j--;
         }
+        arr[j + 1] = key;
     }
+}
+
+void main() {
 }
